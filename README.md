@@ -1,7 +1,7 @@
 **English** | [Українська](README.uk.md)
 
 [![CI](https://github.com/ZavarOvek/phrase-stylometry/actions/workflows/ci.yml/badge.svg)](https://github.com/ZavarOvek/phrase-stylometry/actions/workflows/ci.yml)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
@@ -49,6 +49,16 @@ Samples/
 ```
 
 The file name (without the extension) is used as the author identifier.
+
+Apostrophes inside words (`’`, `ʼ`, `‘`, `` ` ``, `´`, …) are normalized to the
+ASCII `'` before parsing, because that is the only form the Ukrainian
+lemmatizer's dictionary recognizes. Quotation marks around words are not touched.
+
+If no author yields a single phrase (empty files, or nothing survives
+extraction and filtering — wrong language, wrong spaCy model, too strict
+`--min-word-length`), the run stops with an error that lists every author and
+the likely cause, and exits with code 1. If only some authors are empty, the
+run continues and prints a warning for each of them.
 
 ## Running
 
